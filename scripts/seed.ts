@@ -2,8 +2,9 @@ import postgres from "postgres";
 import { hash } from "@node-rs/argon2";
 import { LEGAL_DOCS } from "./legal-content";
 import { DEMO_LISTINGS } from "./demo-data";
+const sslFor = (u: string) => (/@(localhost|127\.0\.0\.1)[:/]/.test(u) || /sslmode=disable/.test(u) ? false : ("require" as const));
 
-const sql = postgres(process.env.DATABASE_URL!, { onnotice: () => {} });
+const sql = postgres(process.env.DATABASE_URL!, { onnotice: () => {}, ssl: sslFor(process.env.DATABASE_URL!) });
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
 // Legal documents (never overwrite edits)
@@ -14,7 +15,9 @@ for (const d of LEGAL_DOCS) {
 console.log(`legal documents: ${LEGAL_DOCS.length}`);
 
 // Demo listings (skip with SEED_DEMO=0)
-if (process.env.SEED_DEMO !== "0") {
+// Seeded once only, so deleting the demo data is never undone by a later deploy.
+const [demoDone] = await sql`select 1 from settings where key = 'demo_seeded'`;
+if (process.env.SEED_DEMO !== "0" && !demoDone) {
   let n = 0;
   for (const d of DEMO_LISTINGS) {
     const { images, ...rest } = d;
@@ -30,6 +33,7 @@ if (process.env.SEED_DEMO !== "0") {
     )}`;
   }
   console.log(`demo listings inserted: ${n}`);
+  await sql`insert into settings (key, value) values ('demo_seeded', 'true'::jsonb) on conflict (key) do nothing`;
 }
 
 // First administrator

@@ -39,9 +39,10 @@ npm run dev                     # http://localhost:3000, admin at /admin
 ## 3. Deploying (Vercel + Supabase recommended)
 
 1. Create a Supabase project. Copy the **Session pooler** connection string into `DATABASE_URL`.
-2. Run `npm run db:migrate` and `npm run db:seed` once against that database, from your machine or CI.
-   - To skip the demo listings, use `SEED_DEMO=0 npm run db:seed`.
-3. Import the repository into Vercel and set the environment variables from section 1.
+2. Import the repository into Vercel and set the environment variables from section 1.
+3. Deploy. Vercel runs `npm run vercel-build`, which creates or updates the database tables, loads the legal drafts and the first admin, and then builds the site. You don't run anything by hand.
+   - Demo listings are loaded on the first deploy only, so deleting them is never undone by a later deploy. To skip them entirely, add `SEED_DEMO=0` to the environment variables before the first deploy.
+   - Connections to any database other than localhost use TLS.
 4. In Resend, add and verify the `medousadevelopers.com` domain (DNS records). Then go to Admin → Website Settings → **Send test email** and confirm it arrives.
 5. Work through Admin → **Launch Checklist**. The site shows a development banner and stays hidden from search engines (`noindex`, and `robots.txt` disallows everything) until every item passes and you click **Launch website**.
 

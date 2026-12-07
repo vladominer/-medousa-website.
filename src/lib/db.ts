@@ -11,6 +11,8 @@ function create() {
   return postgres(url, {
     max: Number(process.env.DATABASE_POOL_SIZE || 10),
     idle_timeout: 20,
+    // Supabase and other hosted databases require TLS; local development does not
+    ssl: /@(localhost|127\.0\.0\.1)[:/]/.test(url) || /sslmode=disable/.test(url) ? false : "require",
     prepare: !/pooler\.supabase\.com:6543/.test(url), // transaction pooler can't use prepared statements
     types: {
       numeric: { to: 1700, from: [1700], serialize: (v: unknown) => String(v), parse: (v: string) => Number(v) },
