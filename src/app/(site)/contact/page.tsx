@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/site/Section";
 import { ContactForm } from "@/components/forms/ContactForm";
-import { getBrokerage, NOTIFY_EMAIL } from "@/lib/settings";
+import { getBrokerage, PUBLIC_EMAIL } from "@/lib/settings";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -24,7 +24,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           <h2 className="text-4xl">{b.name}</h2>
           <p className="mt-1 text-sm text-ash">Real Estate Broker</p>
           <dl className="mt-8 space-y-6">
-            <div><dt className="eyebrow">Official email</dt><dd className="mt-1.5 text-lg"><a href={`mailto:${NOTIFY_EMAIL}`} className="link-underline">{NOTIFY_EMAIL}</a></dd></div>
+            <div><dt className="eyebrow">Official email</dt><dd className="mt-1.5 text-lg"><a href={`mailto:${PUBLIC_EMAIL}`} className="link-underline">{PUBLIC_EMAIL}</a></dd></div>
             <div><dt className="eyebrow">Telephone</dt><dd className={`mt-1.5 text-lg ${f.phone.placeholder ? "text-ash" : ""}`}>{f.phone.placeholder ? f.phone.value : <a href={`tel:${f.phone.value.replace(/[^\d+]/g, "")}`}>{f.phone.value}</a>}</dd></div>
             <div><dt className="eyebrow">Brokerage office</dt><dd className={`mt-1.5 text-lg ${f.address.placeholder ? "text-ash" : ""}`}>{f.address.value}</dd></div>
             <div><dt className="eyebrow">Michigan broker license</dt><dd className="mt-1.5">{f.license_number.value}</dd></div>

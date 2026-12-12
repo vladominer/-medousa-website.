@@ -7,7 +7,7 @@ import { hashPassword, passwordProblems, requireAdmin, verifyPassword } from "@/
 import { audit } from "@/lib/security";
 import { FIELD_KEYS, normalizeRow, type ImportField } from "@/lib/import/core";
 import { listingSlugBase } from "@/lib/listings";
-import { BROKERAGE_FIELDS, DEFAULT_CONTENT, setSetting, type Agent, type BrokerageKey, type SiteContent } from "@/lib/settings";
+import { BROKERAGE_FIELDS, DEFAULT_CONTENT, NOTIFY_EMAIL, setSetting, type Agent, type BrokerageKey, type SiteContent } from "@/lib/settings";
 import { getLaunchChecklist } from "@/lib/compliance";
 import { sendContactNotification, sendSellerNotification, sendShowingNotification, sendTestEmail } from "@/lib/email";
 
@@ -233,7 +233,7 @@ export async function sendTestEmailAction(): Promise<ActionResult> {
   const admin = await requireAdmin();
   const r = await sendTestEmail(admin.email);
   revalidatePath("/admin", "layout");
-  return r.ok ? { ok: true, message: "Test email sent to info@medousadevelopers.com. Check that it arrived." } : { ok: false, message: r.error ?? "Failed" };
+  return r.ok ? { ok: true, message: `Test email sent to ${NOTIFY_EMAIL}. Check that it arrived.` } : { ok: false, message: r.error ?? "Failed" };
 }
 
 export async function demoAction(fd: FormData) {

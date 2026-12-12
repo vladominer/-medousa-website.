@@ -1,5 +1,5 @@
 import { db } from "./db";
-import { BROKERAGE_FIELDS, getBrokerage, isPlaceholder, type BrokerageKey } from "./settings";
+import { BROKERAGE_FIELDS, NOTIFY_EMAIL, getBrokerage, isPlaceholder, type BrokerageKey } from "./settings";
 import { emailConfigured } from "./email";
 
 export interface CheckItem {
@@ -76,7 +76,7 @@ export async function getLaunchChecklist(): Promise<CheckItem[]> {
   items.push({
     id: "email.tested",
     group: "Email delivery",
-    label: "A test email has been delivered successfully to info@medousadevelopers.com",
+    label: `A test email has been delivered successfully to ${NOTIFY_EMAIL}`,
     ok: emailSent.n > 0,
     href: "/admin/settings",
   });

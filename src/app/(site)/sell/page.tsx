@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/site/Section";
 import { SellerForm } from "@/components/forms/SellerForm";
 import { Photo } from "@/components/Photo";
-import { getBrokerage, NOTIFY_EMAIL } from "@/lib/settings";
+import { getBrokerage, PUBLIC_EMAIL } from "@/lib/settings";
 
 export const metadata: Metadata = {
   title: "Sell Your Michigan Home",
@@ -55,7 +55,7 @@ export default async function SellPage() {
               <p className="mt-1">Any value discussion we provide is a broker&apos;s opinion based on market information. It is not an appraisal, and no automated estimate on this website should be treated as one.</p>
             </div>
             <dl className="mt-10 space-y-4 text-sm">
-              <div><dt className="eyebrow">Email</dt><dd className="mt-1"><a href={`mailto:${NOTIFY_EMAIL}`} className="link-underline">{NOTIFY_EMAIL}</a></dd></div>
+              <div><dt className="eyebrow">Email</dt><dd className="mt-1"><a href={`mailto:${PUBLIC_EMAIL}`} className="link-underline">{PUBLIC_EMAIL}</a></dd></div>
               <div><dt className="eyebrow">Phone</dt><dd className="mt-1">{b.fields.phone.value}</dd></div>
               <div><dt className="eyebrow">Seller disclosures</dt><dd className="mt-1"><a href="/legal/seller-disclosure" className="link-underline">Michigan Seller&apos;s Disclosure Statement</a></dd></div>
             </dl>

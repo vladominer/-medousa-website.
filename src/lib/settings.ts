@@ -1,7 +1,13 @@
 import { cache } from "react";
 import { db } from "./db";
 
-export const NOTIFY_EMAIL = "info@medousadevelopers.com";
+/** The brokerage email shown to visitors on the website. */
+export const PUBLIC_EMAIL = "info@medousadevelopers.com";
+/**
+ * Where inquiry notifications are delivered. Set NOTIFY_EMAIL in the hosting environment to send
+ * them to another inbox (kept out of the code so a personal address is never published).
+ */
+export const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL?.trim() || PUBLIC_EMAIL;
 
 /**
  * Brokerage fields. Defaults are the clearly-labelled development placeholders required by the

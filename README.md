@@ -18,6 +18,7 @@ Brokerage website for Medousa Developers Realty, built for the Michigan market. 
 | Supabase project (Postgres) connection string | `DATABASE_URL` | Stores listings, inquiries and settings |
 | Resend API key + verified sending domain (`medousadevelopers.com`) | `RESEND_API_KEY`, `EMAIL_FROM` | Delivers inquiry notifications |
 | A long random secret (`openssl rand -base64 48`) | `SESSION_SECRET` | Signs administrator sessions |
+| Inbox for inquiry alerts, if not info@medousadevelopers.com (optional) | `NOTIFY_EMAIL` | Showing requests and inquiries are delivered here. Visitors still see info@medousadevelopers.com. |
 | Production URL, e.g. `https://www.medousadevelopers.com` | `NEXT_PUBLIC_SITE_URL` | Canonical URLs, sitemap, links in emails |
 | First admin email + strong password | `ADMIN_EMAIL`, `ADMIN_PASSWORD` (setup only) | Creates the first administrator |
 | Verified brokerage details: legal name, MI broker license #, address, phone, supervising broker, agents and their license #s | Admin → Brokerage Information | Michigan advertising disclosure (MCL 339.2512e) |

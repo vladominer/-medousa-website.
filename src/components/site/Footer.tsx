@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getBrokerage, NOTIFY_EMAIL } from "@/lib/settings";
+import { getBrokerage, PUBLIC_EMAIL } from "@/lib/settings";
 import { Logo } from "../Logo";
 import { EqualHousingIcon } from "../EqualHousing";
 import { NAV } from "@/lib/constants";
@@ -14,7 +14,7 @@ export async function Footer() {
         <div className="md:col-span-4">
           <Logo size={72} />
           <p className="mt-6 max-w-xs font-serif text-2xl leading-snug text-white">Real estate, with a more personal perspective.</p>
-          <a href={`mailto:${NOTIFY_EMAIL}`} className="link-underline mt-6 inline-block text-sm text-white">{NOTIFY_EMAIL}</a>
+          <a href={`mailto:${PUBLIC_EMAIL}`} className="link-underline mt-6 inline-block text-sm text-white">{PUBLIC_EMAIL}</a>
         </div>
         <nav aria-label="Footer" className="md:col-span-2">
           <p className="eyebrow !text-white/50">Explore</p>
