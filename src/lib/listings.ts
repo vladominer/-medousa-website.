@@ -32,6 +32,7 @@ export interface Listing {
   annual_taxes: number | null;
   description: string | null;
   features: string[];
+  virtual_tour_url: string | null;
   latitude: number | null;
   longitude: number | null;
   waterfront: boolean | null;

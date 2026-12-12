@@ -4,9 +4,11 @@
  * formula-injection neutralization, and classification against existing inventory.
  */
 
+import { parseTour, TOUR_PROVIDERS } from "../tours";
+
 export type FieldType =
   | "key" | "text" | "longtext" | "money" | "int" | "decimal" | "status" | "state" | "zip"
-  | "list" | "urls" | "lat" | "lng" | "bool" | "date" | "year";
+  | "list" | "urls" | "lat" | "lng" | "bool" | "date" | "year" | "tour";
 
 export interface FieldDef {
   key: ImportField;
@@ -36,6 +38,7 @@ export const IMPORT_FIELDS = [
   { key: "description", label: "Description", type: "longtext", aliases: ["description", "remarks", "publicremarks", "propertydescription", "listingdescription"] },
   { key: "features", label: "Features", type: "list", aliases: ["features", "amenities", "propertyfeatures", "highlights"] },
   { key: "image_urls", label: "Image URLs", type: "urls", aliases: ["imageurls", "images", "photos", "photourls", "imageurl", "photo", "photourl", "pictures", "media"] },
+  { key: "virtual_tour_url", label: "3D / Virtual Tour URL", type: "tour", aliases: ["virtualtoururl", "virtualtour", "3dtour", "3dtoururl", "tour", "toururl", "matterport", "matterporturl", "virtualtourlink", "virtualtoururlunbranded", "unbrandedvirtualtour", "videotour"] },
   { key: "latitude", label: "Latitude", type: "lat", aliases: ["latitude", "lat"] },
   { key: "longitude", label: "Longitude", type: "lng", aliases: ["longitude", "lng", "lon", "long"] },
   { key: "is_featured", label: "Featured", type: "bool", aliases: ["isfeatured", "featured"] },
@@ -138,6 +141,7 @@ export interface ListingValues {
   description: string;
   features: string[];
   image_urls: string[];
+  virtual_tour_url: string;
   latitude: number;
   longitude: number;
   is_featured: boolean;
@@ -380,6 +384,12 @@ export function normalizeRow(mapped: Partial<Record<ImportField, string>>, opts:
         if (n.changed) warnings.push({ field: f, message: "Possible spreadsheet formula was neutralized" });
         const items = splitList(n.value).map((x) => neutralizeFormula(x).value).filter(Boolean).slice(0, 60);
         if (items.length) v[f] = items;
+        break;
+      }
+      case "tour": {
+        const t = parseTour(cell);
+        if (!t) fail(`Not a supported 3D tour link (${TOUR_PROVIDERS})`);
+        else v[f] = t.url;
         break;
       }
       case "urls": {

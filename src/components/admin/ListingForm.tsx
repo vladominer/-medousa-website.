@@ -39,6 +39,9 @@ export function ListingForm({ l }: { l?: Listing }) {
         <F name="listing_date" label="Listing date" def={l?.listing_date} type="date" />
         <F name="open_house_date" label="Open house date" def={l?.open_house_date} type="date" />
         <F name="open_house_time" label="Open house time" def={l?.open_house_time} />
+        <label className="block sm:col-span-2 lg:col-span-3"><span className="field-label">3D / virtual tour link</span>
+          <input name="virtual_tour_url" type="url" defaultValue={l?.virtual_tour_url ?? ""} placeholder="https://my.matterport.com/show/?m=…" className="field" />
+          <span className="mt-1 block text-xs text-ash">Optional. Matterport, Zillow 3D Home, iGUIDE, Kuula, CloudPano, Giraffe360, RICOH360, YouTube or Vimeo.</span></label>
         <F name="latitude" label="Latitude" def={l?.latitude} />
         <F name="longitude" label="Longitude" def={l?.longitude} />
         <label className="block sm:col-span-2 lg:col-span-3"><span className="field-label">Description</span>

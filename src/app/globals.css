@@ -62,3 +62,17 @@
 
 @keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .animate-fade-up { animation: fade-up 0.9s var(--ease-luxe) both; }
+
+/* ---- depth effects (see components/site/DepthFX.tsx) ---- */
+[data-reveal] { transform-origin: 50% 100%; transition: opacity .9s var(--ease-luxe), transform 1.15s var(--ease-luxe); }
+html.fx [data-reveal]:not(.in) { opacity: 0; transform: perspective(1200px) translate3d(0, 40px, 0) rotateX(9deg); }
+[data-tilt] { position: relative; transition: transform .6s var(--ease-luxe); will-change: transform; transform-style: preserve-3d; }
+[data-tilt]::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: calc(var(--glare, 0) * .9); transition: opacity .5s;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.28), transparent 55%);
+}
+[data-parallax] { will-change: transform; }
+@keyframes cube-spin { 0%, 100% { transform: rotateY(-18deg) rotateX(6deg); } 50% { transform: rotateY(18deg) rotateX(-4deg); } }
+.cube-spin svg { animation: cube-spin 4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { [data-tilt], [data-reveal] { transform: none !important; opacity: 1 !important; } }
+[data-reveal][data-tilt] { transition: opacity .9s var(--ease-luxe), transform .8s var(--ease-luxe); }

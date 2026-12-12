@@ -1,6 +1,7 @@
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { DevBanner } from "@/components/site/DevBanner";
+import { DepthFX } from "@/components/site/DepthFX";
 import { isLaunched } from "@/lib/settings";
 import type { Metadata } from "next";
 
@@ -19,6 +20,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <main id="main">{children}</main>
       <Footer />
       <DevBanner />
+      <DepthFX />
     </>
   );
 }

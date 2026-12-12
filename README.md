@@ -65,13 +65,28 @@ Go to Admin → **Listing Import Center** and upload a `.csv` or `.xlsx` file. D
 
 Photos go in `image_urls` as https links separated by `|`. You can also upload photos per listing in Admin → Listings.
 
+**3D tours and 360° photos.**
+- Put a tour link in the `virtual_tour_url` column, or in the listing's "3D / virtual tour link" field in the admin. A **Walk through in 3D** section then appears on the property page, and the card gets a "3D tour" badge.
+  - Accepted: Matterport, Zillow 3D Home, iGUIDE, Kuula, CloudPano, Giraffe360, RICOH360, YouTube and Vimeo. Any other link is rejected.
+  - The tour only loads when a visitor clicks **Start 3D tour**.
+- Any photo with an exact 2:1 shape (the format 360° cameras produce) is detected automatically. It gets a "360° view" badge and a **View in 360°** button in the full-screen gallery.
+
 Legacy `.xls` files are not accepted: save them as `.xlsx` first. Formula injection is neutralised on import and on every CSV export.
 
-## 5. Demo listings
+## 5. Homepage 3D experience
+
+- The homepage hero is an interactive 3D scene. Visitors choose a **Modern Villa**, **Family House** or **City Penthouse**, watch the camera circle it, and click **Step inside** to look around a furnished interior by dragging or with the arrow keys.
+  - These are illustrative models, labelled on screen as not actual listings.
+  - The code is in `src/components/site/Hero3D.tsx` and `src/components/site/three/homes.ts`.
+- The closing banner shows the logo as a slowly turning 3D tile. Both faces use the original logo image unchanged.
+- Sections lift into place on scroll, and property cards tilt toward the mouse (`src/components/site/DepthFX.tsx`).
+- Visitors who ask their device for reduced motion get a still version. Where 3D graphics are unavailable, the hero photo is shown instead.
+
+## 6. Demo listings
 
 Ten fictional listings (`is_demo`) are labelled DEMO in the admin and "Demonstration listing" on the public site. Remove them with Admin → Website Settings → **Permanently delete demo data**, or `npm run demo:purge`.
 
-## 6. Tests
+## 7. Tests
 
 ```bash
 npm test             # import engine unit + database integration tests (uses database medousa_test)
@@ -82,7 +97,7 @@ npm run test:e2e     # browser end-to-end checks against http://localhost:3000
 - The integration tests expect a `medousa_test` database. Run migrations against it first.
 - The end-to-end test signs in with `ADMIN_EMAIL` / `ADMIN_PASSWORD` and creates test records. Run it against a development database, never production.
 
-## 7. Security notes
+## 8. Security notes
 
 - Admin passwords are hashed with Argon2id. Sessions are httpOnly signed cookies, re-checked against the database on every request. Changing a password signs out all sessions.
 - Login is rate-limited per IP address and per account. Public forms use a honeypot field, a minimum fill time, per-IP rate limits and server-side validation.
@@ -90,6 +105,6 @@ npm run test:e2e     # browser end-to-end checks against http://localhost:3000
 - Uploaded files are checked by magic bytes and size-limited. Admin API routes reject cross-origin requests.
 - Admin actions and imports are written to `audit_log`. Every email attempt is written to `email_log`. If an email fails, the inquiry is still saved and flagged in the dashboard with a **Retry email** button.
 
-## 8. Compliance notes
+## 9. Compliance notes
 
 The legal pages are explanatory drafts. They deliberately do not reproduce statutory text, and bracketed placeholders keep the launch checklist blocked. All statutory language, disclosure forms, brokerage advertising and compliance settings must be reviewed by the supervising Michigan broker and qualified Michigan real estate counsel before launch. The website is not a substitute for the written agency disclosure or for informed written consent to dual agency.

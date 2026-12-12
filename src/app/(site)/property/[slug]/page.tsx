@@ -12,6 +12,8 @@ import { ShowingRequest } from "@/components/site/ShowingRequest";
 import { StatusPill } from "@/components/PropertyCard";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { JsonLd } from "@/components/JsonLd";
+import { VirtualTour } from "@/components/site/VirtualTour";
+import { parseTour } from "@/lib/tours";
 
 type Params = Promise<{ slug: string }>;
 const load = cache(async (slug: string) => getListingBySlug(slug));
@@ -114,7 +116,15 @@ export default async function PropertyPage({ params }: { params: Params }) {
               <h1 className="mt-4 text-[40px] leading-[1.02] sm:text-[54px]">{l.street_address}</h1>
               <p className="mt-2 text-lg text-charcoal/70">{l.city}, {l.state} {l.zip_code}{l.neighborhood ? ` · ${l.neighborhood}` : ""}</p>
             </div>
-            <FavoriteButton id={l.id} label={address} className="!h-12 !w-12 border border-line" />
+            <div className="flex items-center gap-3">
+              {parseTour(l.virtual_tour_url) && (
+                <a href="#tour" className="inline-flex h-12 items-center gap-2 border border-charcoal px-4 text-[12px] font-semibold uppercase tracking-[0.14em] transition hover:bg-charcoal hover:text-white">
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4L12 2.8Z" /><path d="M4 7.4 12 12l8-4.6M12 12v9.2" /></svg>
+                  {parseTour(l.virtual_tour_url)!.is3d ? "3D tour" : "Video tour"}
+                </a>
+              )}
+              <FavoriteButton id={l.id} label={address} className="!h-12 !w-12 border border-line" />
+            </div>
           </div>
           <div className="mt-8 flex flex-wrap items-end gap-x-10 gap-y-4 border-y border-line py-6">
             <p className="font-serif text-[44px] leading-none">{fmtPrice(l.price)}</p>
@@ -129,6 +139,8 @@ export default async function PropertyPage({ params }: { params: Params }) {
               <span className="text-[15px]">{fmtDate(l.open_house_date, { weekday: "long", month: "long", day: "numeric" })}{l.open_house_time ? ` · ${l.open_house_time}` : ""}</span>
             </div>
           )}
+
+          {l.virtual_tour_url && <VirtualTour url={l.virtual_tour_url} poster={images[0]?.url} title={address} />}
 
           <section className="mt-12" aria-labelledby="about-heading">
             <h2 id="about-heading" className="text-4xl">About this property</h2>

@@ -14,7 +14,7 @@ import { ImportFileError, parseSpreadsheet } from "./parse";
 const RESTORABLE_COLUMNS = [
   "listing_id", "mls_number", "slug", "status", "price", "street_address", "city", "state", "zip_code", "neighborhood",
   "property_type", "bedrooms", "bathrooms", "square_feet", "lot_size", "year_built", "annual_taxes", "description",
-  "features", "latitude", "longitude", "waterfront", "new_construction", "is_featured", "is_published", "is_demo",
+  "features", "virtual_tour_url", "latitude", "longitude", "waterfront", "new_construction", "is_featured", "is_published", "is_demo",
   "listing_date", "open_house_date", "open_house_time", "review_flag", "review_batch_id", "last_import_batch_id",
   "last_imported_at", "updated_at",
 ];
@@ -23,7 +23,7 @@ const RESTORABLE_COLUMNS = [
 const DIRECT_FIELDS: ImportField[] = [
   "listing_id", "mls_number", "status", "price", "street_address", "city", "state", "zip_code", "neighborhood",
   "property_type", "bedrooms", "bathrooms", "square_feet", "lot_size", "year_built", "annual_taxes", "description",
-  "features", "latitude", "longitude", "is_featured", "listing_date", "open_house_date", "open_house_time",
+  "features", "virtual_tour_url", "latitude", "longitude", "is_featured", "listing_date", "open_house_date", "open_house_time",
   "waterfront", "new_construction",
 ];
 

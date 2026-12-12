@@ -49,15 +49,20 @@ export function PropertyCard({ l, variant = "grid", priority = false }: { l: Lis
     );
   }
   return (
-    <article className="group relative">
+    <article className="group relative" data-reveal>
       <Link href={`/property/${l.slug}`} className="block" aria-label={`${fmtPrice(l.price)} — ${label}`}>
-        <div className="relative aspect-[4/3] overflow-hidden bg-stone">
+        <div className="relative aspect-[4/3] overflow-hidden bg-stone" data-tilt>
           <Photo src={l.cover_url} alt={`${label} — exterior`} sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 100vw" width={900} priority={priority}
             className="h-full w-full transition-transform duration-[1.4s] ease-[var(--ease-luxe)] group-hover:scale-[1.045]" />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
           <StatusPill status={l.status} className="absolute left-3 top-3" />
           {l.is_demo && <DemoTag />}
-          {l.open_house_date && <span className="absolute bottom-3 left-3 bg-white/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em]">Open house</span>}
+          {(l.open_house_date || l.virtual_tour_url) && (
+            <span className="absolute bottom-3 left-3 flex gap-1.5">
+              {l.open_house_date && <span className="bg-white/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em]">Open house</span>}
+              {l.virtual_tour_url && <span className="bg-charcoal/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white">3D tour</span>}
+            </span>
+          )}
         </div>
         <div className="space-y-1.5 pt-4">
           <p className="font-serif text-[28px] leading-none">{fmtPrice(l.price)}</p>
