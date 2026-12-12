@@ -1,4 +1,5 @@
+import { siteUrl as envSiteUrl } from "./env";
 export function siteUrl() {
-  return (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+  return envSiteUrl();
 }
 export const absUrl = (path: string) => `${siteUrl()}${path.startsWith("/") ? path : `/${path}`}`;

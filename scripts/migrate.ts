@@ -3,8 +3,11 @@ import path from "node:path";
 import postgres from "postgres";
 const sslFor = (u: string) => (/@(localhost|127\.0\.0\.1)[:/]/.test(u) || /sslmode=disable/.test(u) ? false : ("require" as const));
 
-const url = process.env.DATABASE_URL;
-if (!url) throw new Error("DATABASE_URL is not set");
+const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+if (!url) {
+  console.log("No database connected yet (DATABASE_URL / POSTGRES_URL) — skipping migrations. Connect a database and redeploy.");
+  process.exit(0);
+}
 const sql = postgres(url, { onnotice: () => {}, ssl: sslFor(url) });
 const dir = path.join(process.cwd(), "db", "migrations");
 

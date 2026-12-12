@@ -1,3 +1,4 @@
+import { sessionSecret } from "./env";
 import "server-only";
 import { createHash } from "node:crypto";
 import { headers } from "next/headers";
@@ -10,7 +11,7 @@ export async function clientIp(): Promise<string> {
 
 /** One-way hash of the visitor IP — lets us rate-limit/spot abuse without storing raw IPs. */
 export function hashIp(ip: string) {
-  return createHash("sha256").update(`${process.env.SESSION_SECRET || ""}|${ip}`).digest("hex").slice(0, 32);
+  return createHash("sha256").update(`${sessionSecret() ?? ""}|${ip}`).digest("hex").slice(0, 32);
 }
 
 /**

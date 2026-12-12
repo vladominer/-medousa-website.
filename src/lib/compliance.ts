@@ -108,8 +108,8 @@ export async function getLaunchChecklist(): Promise<CheckItem[]> {
   items.push({
     id: "seo.url",
     group: "SEO",
-    label: "NEXT_PUBLIC_SITE_URL set to the production https:// domain",
-    ok: /^https:\/\//.test(process.env.NEXT_PUBLIC_SITE_URL || "") && !/localhost/.test(process.env.NEXT_PUBLIC_SITE_URL || ""),
+    label: "NEXT_PUBLIC_SITE_URL set to the production https:// domain (not the temporary vercel.app address)",
+    ok: /^https:\/\//.test(process.env.NEXT_PUBLIC_SITE_URL || "") && !/localhost|vercel\.app/.test(process.env.NEXT_PUBLIC_SITE_URL || ""),
   });
   return items;
 }

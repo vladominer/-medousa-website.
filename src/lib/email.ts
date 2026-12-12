@@ -1,3 +1,4 @@
+import { siteUrl as envSiteUrl } from "./env";
 import "server-only";
 import { db } from "./db";
 import { NOTIFY_EMAIL } from "./settings";
@@ -77,7 +78,7 @@ export async function sendEmail(opts: {
 // ---------------------------------------------------------------- templates
 
 function siteUrl() {
-  return (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+  return envSiteUrl();
 }
 
 function layout(title: string, intro: string, rows: [string, string | null | undefined][], footer?: string) {

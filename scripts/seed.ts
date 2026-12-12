@@ -2,9 +2,14 @@ import postgres from "postgres";
 import { hash } from "@node-rs/argon2";
 import { LEGAL_DOCS } from "./legal-content";
 import { DEMO_LISTINGS } from "./demo-data";
+const DB_URL = process.env.DATABASE_URL || process.env.POSTGRES_URL || "";
+if (!DB_URL) {
+  console.log("No database connected yet (DATABASE_URL / POSTGRES_URL) — skipping seed.");
+  process.exit(0);
+}
 const sslFor = (u: string) => (/@(localhost|127\.0\.0\.1)[:/]/.test(u) || /sslmode=disable/.test(u) ? false : ("require" as const));
 
-const sql = postgres(process.env.DATABASE_URL!, { onnotice: () => {}, ssl: sslFor(process.env.DATABASE_URL!) });
+const sql = postgres(DB_URL, { onnotice: () => {}, ssl: sslFor(DB_URL) });
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
 // Legal documents (never overwrite edits)
